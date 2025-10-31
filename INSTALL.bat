@@ -3,41 +3,43 @@ chcp 65001 >nul
 title MAGL v2.1.0 - Installer
 
 echo.
-echo ╔══════════════════════════════════════════════╗
-echo ║              MAGL v2.1.0 - Install           ║
-echo ║    Mic Auto Gain Lock - Автофиксатор громкости ║
-echo ╚══════════════════════════════════════════════╝
+echo ===============================================
+echo            MAGL v2.1.0 - Install
+echo      Mic Auto Gain Lock - Автофиксатор громкости
+echo ===============================================
 echo.
 
-echo Checking administrator privileges...
+echo Checking for administrator privileges...
 net session >nul 2>&1
 if %errorLevel% neq 0 (
-    echo ❌ ERROR: Run as Administrator!
+    echo.
+    echo ERROR: Please run as Administrator!
     echo.
     pause
-    exit /b
+    goto :eof
 )
 
-echo ✅ Administrator privileges confirmed
+echo Administrator privileges confirmed.
 echo.
 
 cd /d "%~dp0"
-echo Current folder: %CD%
+echo Current directory: %CD%
 echo.
 
-echo Checking MAGL.exe...
+echo Searching for MAGL.exe...
 if not exist "%~dp0MAGL.exe" (
-    echo ❌ ERROR: MAGL.exe not found in current folder!
+    echo.
+    echo ERROR: MAGL.exe not found in the current directory!
     echo.
     pause
-    exit /b
+    goto :eof
 )
 
-echo ✅ MAGL.exe found
+echo MAGL.exe found.
 echo.
 
 echo Creating startup shortcut with -tray parameter...
-set SCRIPT="%TEMP%\%RANDOM%-%RANDOM%-%RANDOM%-%RANDOM%.vbs"
+set SCRIPT="%TEMP%\%RANDOM%.vbs"
 
 echo Set oWS = WScript.CreateObject("WScript.Shell") > %SCRIPT%
 echo sLinkFile = "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\MAGL.lnk" >> %SCRIPT%
@@ -54,34 +56,41 @@ cscript /nologo %SCRIPT%
 del %SCRIPT%
 
 if exist "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\MAGL.lnk" (
-    echo ✅ Startup shortcut created successfully!
-    echo    Parameter: -tray (start in system tray only)
+    echo Startup shortcut created successfully!
+    echo    Parameter: -tray (starts in system tray)
 ) else (
-    echo ❌ Failed to create startup shortcut
+    echo.
+    echo Failed to create startup shortcut.
     echo.
     pause
-    exit /b
+    goto :eof
 )
 
 echo.
-echo Starting MAGL in system tray...
-start "" "%~dp0MAGL.exe" -tray
+echo ===============================================
+echo            INSTALLATION COMPLETE!
+echo ===============================================
+echo.
+echo MAGL has been successfully installed!
+echo.
+echo Features:
+echo    - Auto-starts with Windows in the system tray
+echo    - No window on startup
+echo    - Automatically protects microphone volume
+echo.
+echo To configure: Double-click the system tray icon
+echo To uninstall: Run UNINSTALL.bat
+echo.
+
+set /p "run_now=Press "Y" to run the program now. // Нажмите "Y", чтобы запустить программу сейчас. (Y/N): "
+if /i "%run_now%"=="Y" (
+    echo.
+    echo Starting MAGL in system tray...
+    start "" "%~dp0MAGL.exe" -tray
+    echo MAGL is now running in the system tray.
+)
 
 echo.
-echo ╔══════════════════════════════════════════════╗
-echo ║           INSTALLATION COMPLETE!            ║
-echo ╚══════════════════════════════════════════════╝
-echo.
-echo ✅ MAGL has been installed successfully!
-echo.
-echo 📍 Features:
-echo    • Auto-start with Windows directly to system tray
-echo    • No window on startup - only tray icon
-echo    • Protects microphone volume automatically
-echo.
-echo 🔧 To configure: Double-click system tray icon
-echo 🗑️  To uninstall: Run UNINSTALL.bat
-echo.
-echo The program is now running in system tray...
-echo.
 pause
+
+:eof
