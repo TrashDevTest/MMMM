@@ -1,0 +1,4 @@
+#include "windows.h"
+
+1 ICON "MAGL.ico"
+100 ICON "MAGL.ico"
