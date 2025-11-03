@@ -116,7 +116,7 @@ MAGL постоянно отслеживает громкость микрофо
 <br>
 <br>
 
-<table border="8">
+<table border="10">
     <tr>
         <td align="center" colspan="2">
             <b>Технические детали</b>
@@ -150,7 +150,7 @@ MAGL постоянно отслеживает громкость микрофо
 
 <br>
 
-<table border="8">
+<table border="12">
     <tr>
         <td align="center" colspan="2">
             <b>Разработчик</b>
